@@ -580,6 +580,11 @@ TEST_F(EnergyPlusFixture, Psychrometrics_PsyPsatFnTemp_Audit)
 
     ShowPsychrometricSummary(*state, state->files.audit);
     auto const audit = state->files.audit.get_output();
+    // Table printed once, not once per non-zero counter
+    std::string_view constexpr header = "RoutineName,#times Called,Avg Iterations\n";
+    auto const first = audit.find(header);
+    ASSERT_NE(first, std::string::npos);
+    EXPECT_EQ(audit.find(header, first + 1), std::string::npos);
     // PsyPsatFnTemp: all calls, PsyPsatFnTemp_raw: exact formula evaluations (only -100 C with the table)
     EXPECT_NE(audit.find("\nPsyPsatFnTemp,2\n"), std::string::npos);
 #    ifdef EP_interp_PsyPsatFnTemp

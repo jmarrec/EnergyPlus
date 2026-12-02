@@ -46,6 +46,8 @@
 // POSSIBILITY OF SUCH DAMAGE.
 
 // C++ Headers
+#include <algorithm>
+#include <cstdint>
 #include <cstdlib>
 #include <format>
 
@@ -151,27 +153,24 @@ namespace Psychrometrics {
 
         // SUBROUTINE LOCAL VARIABLE DECLARATIONS:
 #ifdef EP_psych_stats
-        int Loop;
-        Real64 AverageIterations;
-
         if (!auditFile.good()) {
             return;
         }
-        for (int item : state.dataPsychCache->NumTimesCalled) {
-            if (item) { // if item is greater than 0
-                print(auditFile, "RoutineName,#times Called,Avg Iterations\n");
-                for (Loop = 0; Loop < static_cast<int>(PsychrometricFunction::Num); ++Loop) {
-                    if (!PsyReportIt[Loop]) {
-                        continue;
-                    }
-                    const std::string istring = std::to_string(state.dataPsychCache->NumTimesCalled[Loop]);
-                    if (state.dataPsychCache->NumIterations[Loop] > 0) {
-                        AverageIterations = double(state.dataPsychCache->NumIterations[Loop]) / double(state.dataPsychCache->NumTimesCalled[Loop]);
-                        print(auditFile, "{},{},{:.2f}\n", PsyRoutineNames[Loop], istring, AverageIterations);
-                    } else {
-                        print(auditFile, "{},{}\n", PsyRoutineNames[Loop], istring);
-                    }
-                }
+        auto const &numTimesCalled = state.dataPsychCache->NumTimesCalled;
+        if (std::ranges::none_of(numTimesCalled, [](std::int64_t const n) { return n > 0; })) {
+            return;
+        }
+        print(auditFile, "RoutineName,#times Called,Avg Iterations\n");
+        for (int Loop = 0; Loop < static_cast<int>(PsychrometricFunction::Num); ++Loop) {
+            if (!PsyReportIt[Loop]) {
+                continue;
+            }
+            const std::string istring = std::to_string(numTimesCalled[Loop]);
+            if (state.dataPsychCache->NumIterations[Loop] > 0) {
+                Real64 const AverageIterations = double(state.dataPsychCache->NumIterations[Loop]) / double(numTimesCalled[Loop]);
+                print(auditFile, "{},{},{:.2f}\n", PsyRoutineNames[Loop], istring, AverageIterations);
+            } else {
+                print(auditFile, "{},{}\n", PsyRoutineNames[Loop], istring);
             }
         }
 #endif
