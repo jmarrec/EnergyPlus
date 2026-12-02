@@ -284,7 +284,7 @@ namespace Psychrometrics {
         std::uint64_t constexpr Grid_Shift = 64 - 12 - twbprecision_bits;
 
 #    ifdef EP_psych_stats
-        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb_cache)];
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb)];
 #    endif
 
         DISABLE_WARNING_PUSH
@@ -377,7 +377,10 @@ namespace Psychrometrics {
         int icvg;        // Iteration convergence flag
 
 #ifdef EP_psych_stats
+#    ifndef EP_cache_PsyTwbFnTdbWPb
         ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb)];
+#    endif
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb_raw)];
 #endif
 
 #ifdef EP_psych_errors
@@ -493,7 +496,7 @@ namespace Psychrometrics {
         } // End of Iteration Loop
 
 #ifdef EP_psych_stats
-        state.dataPsychCache->NumIterations[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb)] += iter;
+        state.dataPsychCache->NumIterations[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb_raw)] += iter;
 #endif
 
         // Wet bulb temperature has not converged after maximum specified
@@ -668,7 +671,10 @@ namespace Psychrometrics {
         // FUNCTION LOCAL VARIABLE DECLARATIONS:
 
 #ifdef EP_psych_stats
+#    ifndef EP_interp_PsyPsatFnTemp
         ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::PsatFnTemp)];
+#    endif
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::PsatFnTemp_raw)];
 #endif
 
         // CHECK T IN RANGE.
@@ -923,7 +929,10 @@ namespace Psychrometrics {
         }
 
 #ifdef EP_psych_stats
+#    ifndef EP_cache_PsyTsatFnHPb
         ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TsatFnHPb)];
+#    endif
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TsatFnHPb_raw)];
 #endif
 
         FlagError = false;
@@ -1289,7 +1298,10 @@ namespace Psychrometrics {
         [[maybe_unused]] int iter(0); // Iteration counter
 
 #ifdef EP_psych_stats
+#    ifndef EP_cache_PsyTsatFnPb
         ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TsatFnPb)];
+#    endif
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TsatFnPb_raw)];
 #endif
 
         // Check press in range.
@@ -1382,7 +1394,7 @@ namespace Psychrometrics {
         } // End If for the Pressure Range Checking
 
 #ifdef EP_psych_stats
-        state.dataPsychCache->NumIterations[static_cast<int>(PsychrometricFunction::TsatFnPb)] += iter;
+        state.dataPsychCache->NumIterations[static_cast<int>(PsychrometricFunction::TsatFnPb_raw)] += iter;
 #endif
 
 #ifdef EP_psych_errors

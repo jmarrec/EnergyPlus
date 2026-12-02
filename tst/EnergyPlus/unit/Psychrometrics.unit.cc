@@ -580,12 +580,12 @@ TEST_F(EnergyPlusFixture, Psychrometrics_PsyPsatFnTemp_Audit)
 
     ShowPsychrometricSummary(*state, state->files.audit);
     auto const audit = state->files.audit.get_output();
-    // PsyPsatFnTemp_cache: all calls, PsyPsatFnTemp: exact formula evaluations (only -100 C with the table)
-#    ifdef EP_interp_PsyPsatFnTemp
-    EXPECT_NE(audit.find("\nPsyPsatFnTemp_cache,2\n"), std::string::npos);
-    EXPECT_NE(audit.find("\nPsyPsatFnTemp,1\n"), std::string::npos);
-#    else
+    // PsyPsatFnTemp: all calls, PsyPsatFnTemp_raw: exact formula evaluations (only -100 C with the table)
     EXPECT_NE(audit.find("\nPsyPsatFnTemp,2\n"), std::string::npos);
+#    ifdef EP_interp_PsyPsatFnTemp
+    EXPECT_NE(audit.find("\nPsyPsatFnTemp_raw,1\n"), std::string::npos);
+#    else
+    EXPECT_NE(audit.find("\nPsyPsatFnTemp_raw,2\n"), std::string::npos);
 #    endif
 }
 #endif

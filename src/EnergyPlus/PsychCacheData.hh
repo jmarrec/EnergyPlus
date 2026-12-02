@@ -72,8 +72,10 @@ enum class PsychrometricFunction : int
     TwbFnTdbWPb3, // convergence,
     WFnTdbTwbPb2,
     TsatFnPb2, // iteration,
-    TwbFnTdbWPb_cache,
-    PsatFnTemp_cache,
+    TwbFnTdbWPb_raw,
+    PsatFnTemp_raw,
+    TsatFnHPb_raw,
+    TsatFnPb_raw,
     Num // The number of enums in this enum class
 };
 

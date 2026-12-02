@@ -104,30 +104,32 @@ namespace Psychrometrics {
     // MODULE PARAMETER DEFINITIONS:
     // call for recurring errors
 
+    // PsyTwbFnTdbWPb, PsyPsatFnTemp, PsyTsatFnHPb, PsyTsatFnPb: all public calls, *_raw: exact formula evaluations
     static constexpr std::array<std::string_view, static_cast<int>(PsychrometricFunction::Num)> PsyRoutineNames = {
-        "PsyTdpFnTdbTwbPb",
-        "PsyRhFnTdbWPb",
-        "PsyTwbFnTdbWPb",
-        "PsyVFnTdbWPb",
-        "PsyWFnTdpPb",
-        "PsyWFnTdbH",
-        "PsyWFnTdbTwbPb",
-        "PsyWFnTdbRhPb",
-        "PsyPsatFnTemp",
-        "PsyTsatFnHPb",
-        "PsyTsatFnPb",
-        "PsyRhFnTdbRhov",
-        "PsyRhFnTdbRhovLBnd0C",
-        "PsyTwbFnTdbWPb",
-        "PsyTwbFnTdbWPb",
-        "PsyWFnTdbTwbPb",
-        "PsyTsatFnPb",
-        "PsyTwbFnTdbWPb_cache",
-        "PsyPsatFnTemp_cache"}; // 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
-                                // 14 - HR | 15 - max iter | 16 - HR | 17 - max iter | 18 -
-                                // PsyTwbFnTdbWPb_raw (raw calc) | 19 - PsyPsatFnTemp_raw
-                                // (raw calc)
-                                // sample bin size =64 Pa; sample size =1651 (continuous)
+        "PsyTdpFnTdbTwbPb",     // 1
+        "PsyRhFnTdbWPb",        // 2
+        "PsyTwbFnTdbWPb",       // 3
+        "PsyVFnTdbWPb",         // 4
+        "PsyWFnTdpPb",          // 5
+        "PsyWFnTdbH",           // 6
+        "PsyWFnTdbTwbPb",       // 7
+        "PsyWFnTdbRhPb",        // 8
+        "PsyPsatFnTemp",        // 9
+        "PsyTsatFnHPb",         // 10
+        "PsyTsatFnPb",          // 11
+        "PsyRhFnTdbRhov",       // 12
+        "PsyRhFnTdbRhovLBnd0C", // 13
+        "PsyTwbFnTdbWPb",       // 14 - HR
+        "PsyTwbFnTdbWPb",       // 15 - max iter
+        "PsyWFnTdbTwbPb",       // 16 - HR
+        "PsyTsatFnPb",          // 17 - max iter
+        "PsyTwbFnTdbWPb_raw",   // 18
+        "PsyPsatFnTemp_raw",    // 19
+        "PsyTsatFnHPb_raw",     // 20
+        "PsyTsatFnPb_raw",      // 21
+    };
+
+    // sample bin size =64 Pa; sample size =1651 (continuous)
     static constexpr std::array<Real64, 1651> tsat_fn_pb_y = {
         -100,        -24.88812836, -17.74197121, -13.36696483, -10.17031904, -7.635747635, -5.528025298, -3.719474549, -2.132789207, -0.717496548,
         0.635182846, 1.961212857,  3.184455749,  4.320585222,  5.381890646,  6.378191532,  7.317464071,  8.206277019,  9.050107781,  9.853572827,
@@ -464,30 +466,28 @@ namespace Psychrometrics {
         2.7E-09}; // namespace Psychrometrics
 #ifdef EP_psych_stats
     static constexpr std::array<bool, static_cast<int>(PsychrometricFunction::Num)> PsyReportIt = {
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        true,
-        false,
-        false,
-        false,
-        false,
-        true,
-        true}; // PsyTdpFnTdbTwbPb     1 | PsyRhFnTdbWPb        2 | PsyTwbFnTdbWPb       3 | PsyVFnTdbWPb         4 |
-               // PsyWFnTdpPb          5 | PsyWFnTdbH           6 | PsyWFnTdbTwbPb       7 | PsyWFnTdbRhPb        8 |
-               // PsyPsatFnTemp        9 | PsyTsatFnHPb         10 | PsyTsatFnPb          11 | PsyRhFnTdbRhov       12 |
-               // PsyRhFnTdbRhovLBnd0C 13 | PsyTwbFnTdbWPb       14 - HR | PsyTwbFnTdbWPb       15 - max iter |
-               // PsyWFnTdbTwbPb       16 - HR | PsyTsatFnPb          17 - max iter | PsyTwbFnTdbWPb_cache 18 -
-               // PsyTwbFnTdbWPb_raw (raw calc) | PsyPsatFnTemp_cache  19 - PsyPsatFnTemp_raw (raw calc)
+        true,  // 1 PsyTdpFnTdbTwbPb
+        true,  // 2 PsyRhFnTdbWPb
+        true,  // 3 PsyTwbFnTdbWPb
+        true,  // 4 PsyVFnTdbWPb
+        true,  // 5 PsyWFnTdpPb
+        true,  // 6 PsyWFnTdbH
+        true,  // 7 PsyWFnTdbTwbPb
+        true,  // 8 PsyWFnTdbRhPb
+        true,  // 9 PsyPsatFnTemp
+        true,  // 10 PsyTsatFnHPb
+        true,  // 11 PsyTsatFnPb
+        true,  // 12 PsyRhFnTdbRhov
+        true,  // 13 PsyRhFnTdbRhovLBnd0C
+        false, // 14 PsyTwbFnTdbWPb - HR
+        false, // 15 PsyTwbFnTdbWPb - max iter
+        false, // 16 PsyWFnTdbTwbPb - HR
+        false, // 17 PsyTsatFnPb - max iter
+        true,  // 18 PsyTwbFnTdbWPb_raw
+        true,  // 19 PsyPsatFnTemp_raw
+        true,  // 20 PsyTsatFnHPb_raw
+        true,  // 21 PsyTsatFnPb_raw
+    };
 #endif
 
     void InitializePsychRoutines(EnergyPlusData &state);
@@ -1005,7 +1005,7 @@ namespace Psychrometrics {
     )
     {
 #    ifdef EP_psych_stats
-        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::PsatFnTemp_cache)];
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::PsatFnTemp)];
 #    endif
         // Cubic Hermite table (PsychPsatTable.hh) on (T0, T_max), elsewhere (and NaN) _raw for warnings and clamping
         if (T > PsatTable::T0 && T < PsatTable::T_max) {
@@ -1063,7 +1063,7 @@ namespace Psychrometrics {
         // FUNCTION LOCAL VARIABLE DECLARATIONS:
 
 #    ifdef EP_psych_stats
-        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TwbFnTdbWPb_cache)];
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TsatFnHPb)];
 #    endif
         DISABLE_WARNING_PUSH
         DISABLE_WARNING_STRICT_ALIASING
@@ -1474,7 +1474,9 @@ namespace Psychrometrics {
                               std::string_view const CalledFrom = "" // routine this function was called from (error messages)
     )
     {
-
+#    ifdef EP_psych_stats
+        ++state.dataPsychCache->NumTimesCalled[static_cast<int>(PsychrometricFunction::TsatFnPb)];
+#    endif
         std::uint64_t Grid_Shift = 64 - 12 - state.dataPsychCache->tsatprecision_bits;
         DISABLE_WARNING_PUSH
         DISABLE_WARNING_STRICT_ALIASING
