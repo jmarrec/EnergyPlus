@@ -76,9 +76,10 @@ void afterZoneTimeStepHandler(EnergyPlusState state)
         //     fprintf(fp, "%s,%s,%s,%s,%s\n", d.what, d.name, d.key, d.type, d.unit);
         // }
         // fclose(fp);
-        char **surfaceNames = getObjectNames(state, "BuildingSurface:Detailed", &arraySize);
+        unsigned int numSurfaces;
+        char **surfaceNames = getObjectNames(state, "BuildingSurface:Detailed", &numSurfaces);
 
-        if (arraySize == 0) {
+        if (numSurfaces == 0) {
             printf("Encountered a file with no BuildingSurface:Detailed, can't run this script on that file! Aborting!\n");
             exit(1);
         }
@@ -109,7 +110,7 @@ void afterZoneTimeStepHandler(EnergyPlusState state)
         }
 
         freeAPIData(data, arraySize);
-        freeObjectNames(surfaceNames, arraySize);
+        freeObjectNames(surfaceNames, numSurfaces);
 
         printf("Got handles %d, %d, %d, %d, %d, %d\n",
                outdoorDewPointActuator,

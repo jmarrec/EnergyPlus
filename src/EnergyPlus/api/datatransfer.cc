@@ -254,7 +254,7 @@ char *inputFilePath(EnergyPlusState state)
 {
     const auto *thisState = static_cast<EnergyPlus::EnergyPlusData *>(state);
     std::string const path_utf8 = EnergyPlus::FileSystem::toGenericString(thisState->dataStrGlobals->inputFilePath);
-    char *p = new char[std::strlen(path_utf8.c_str()) + 1];
+    char *p = static_cast<char *>(std::malloc(path_utf8.size() + 1)); // client must free() it
     std::strcpy(p, path_utf8.c_str());
     return p;
 }
@@ -263,7 +263,7 @@ char *epwFilePath(EnergyPlusState state)
 {
     const auto *thisState = static_cast<EnergyPlus::EnergyPlusData *>(state);
     std::string const path_utf8 = EnergyPlus::FileSystem::toGenericString(thisState->files.inputWeatherFilePath.filePath);
-    char *p = new char[std::strlen(path_utf8.c_str()) + 1];
+    char *p = static_cast<char *>(std::malloc(path_utf8.size() + 1)); // client must free() it
     std::strcpy(p, path_utf8.c_str());
     return p;
 }
@@ -290,9 +290,9 @@ char **getObjectNames(EnergyPlusState state, const char *objectType, unsigned in
 
 void freeObjectNames(char **objectNames, unsigned int arraySize)
 {
-    // as of right now we don't actually need to free the underlying strings, they exist in the epJSON instance, so just delete our array of pointers
-    (void)arraySize;
-    // no op to avoid compiler warning that this variable is unused, in the future, this may be needed so keeping it in the API now
+    for (unsigned int i = 0; i < arraySize; ++i) {
+        delete[] objectNames[i];
+    }
     delete[] objectNames;
 }
 
