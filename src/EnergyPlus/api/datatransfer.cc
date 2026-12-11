@@ -47,6 +47,8 @@
 
 // C++ Headers
 #include <cmath>
+#include <cstdlib>
+#include <cstring>
 #include <format>
 
 // ObjexxFCL Headers
@@ -218,8 +220,8 @@ char *listAllAPIDataCSV(EnergyPlusState state)
     // note that we cannot just return a c_str to the local string, as the string will be destructed upon leaving
     // this function, and undefined behavior will occur.
     // instead make a deep copy, and the user must manage the new char * pointer
-    // strcpy copies including the null-terminator, strlen doesn't include it
-    char *p = new char[std::strlen(output.c_str()) + 1];
+    // malloc rather than new[]: this is a C API, the client is told to free() it
+    char *p = static_cast<char *>(std::malloc(output.size() + 1));
     std::strcpy(p, output.c_str());
     return p;
 }

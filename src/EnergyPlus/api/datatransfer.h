@@ -99,7 +99,7 @@ struct APIDataEntry
 ///          The data can be easily parsed and then used in subsequent API code.
 /// \param[in] state An active EnergyPlusState instance created with `stateNew`.
 /// \remark A future version of this will more intelligently return available data in a structured format in memory.
-/// \return A char * pointing to a CSV formatted string.  This allocates a new char *, and calling clients must free this when done with it!
+/// \return A char * pointing to a CSV formatted string.  This allocates a new char *, and calling clients must `free()` it when done with it!
 ENERGYPLUSLIB_API char *listAllAPIDataCSV(EnergyPlusState state);
 /// \brief Provides a user-facing check for whether API data is ready to be accessed
 /// \details Many parts of a simulation need to be set up to complete a run.
